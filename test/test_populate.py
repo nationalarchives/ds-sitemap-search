@@ -152,6 +152,27 @@ def test_indexing_stores_status_and_preserves_failed_content(
 
 
 @pytest.mark.parametrize(
+    "html, expected_title",
+    [
+        (
+            '<title>Document title</title><h1>Heading</h1><meta property="og:title" content="  Open Graph title  ">',
+            "Open Graph title",
+        ),
+        (
+            '<title>Document title</title><h1>  Heading  </h1><meta property="og:title" content="">',
+            "Heading",
+        ),
+        ("<title>  Document title  </title>", "Document title"),
+        ("<main>Content without a title</main>", ""),
+    ],
+)
+def test_indexing_extracts_title_from_page_content(html, expected_title):
+    values = populate.PageIndexer._response_values(response(body=html))
+
+    assert values["title"] == expected_title
+
+
+@pytest.mark.parametrize(
     "statuses, expected_status, expected_attempts",
     [([503, 200], 200, 2), ([500, 500, 500], 500, 3)],
 )
