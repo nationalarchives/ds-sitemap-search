@@ -169,12 +169,26 @@ class PageIndexer:
         values = {"response_code": response_code}
         if 200 <= response.status_code < 300:
             soup = BeautifulSoup(response.text, "html.parser")
+
+            title = ""
+            og_title = soup.find("meta", attrs={"property": "og:title"})
+            if og_title and og_title.get("content"):
+                title = og_title.get("content").strip()
+            else:
+                h1 = soup.find("h1")
+                if h1:
+                    title = h1.text.strip()
+                elif soup.title:
+                    title = soup.title.text.strip()
+
             description = soup.find(
                 "meta", attrs={"property": "og:description"}
             ) or soup.find("meta", attrs={"name": "description"})
+
             body = soup.find("main") or soup.find(role="main") or soup.body
+
             values.update(
-                title=soup.title.text if soup.title else None,
+                title=title,
                 description=(description.get("content") if description else None),
                 body=(re.sub(r"\n+\s*", "\n", body.text).strip() if body else ""),
             )
