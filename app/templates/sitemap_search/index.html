@@ -68,6 +68,25 @@ Search the site
 {% endset %}
 
 {% block content %}
+{%- if show_christmas_2026_maintenance_banner -%}
+{%- from 'components/notification-banner/macro.html' import tnaNotificationBanner -%}
+<div class="tna-background-accent-light">
+  <div class="tna-container">
+    <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny">
+      {{ tnaNotificationBanner({
+        'id': 'christmas-2026-maintenance-banner',
+        'heading': 'Service update',
+        'html': '<p>Over the festive period we are operating <a href="https://www.nationalarchives.gov.uk/news/reduced-services-over-the-festive-period/">reduced services online and onsite</a>.<br>Services will begin to resume from Tuesday 29 December 2026.</p>',
+        'level': 'low',
+        'dismiss': {
+          'notificationId': '1797599318114'
+        },
+        'classes': 'tna-background-base tna-!--margin-vertical-s'
+      }) }}
+    </div>
+  </div>
+</div>
+{%- endif -%}
 <div class="tna-background-accent-light tna-!--padding-top-s tna-!--padding-bottom-l">
   <form class="tna-container" method="get" action="{{ url_for('sitemap_search.index') }}" role="search">
     <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny">

@@ -1,10 +1,11 @@
+import datetime
 import logging
 import os
 
 import sentry_sdk
 from flask import Flask
 from jinja2 import ChoiceLoader, PackageLoader
-from tna_utilities.datetime import pretty_age, pretty_datetime
+from tna_utilities.datetime import is_today_in_date_range, pretty_age, pretty_datetime
 
 from app.lib.cache import cache
 from app.lib.context_processor import cookie_preference, now_iso_8601
@@ -104,6 +105,9 @@ def create_app(config_class):
             "feature": {
                 "PHASE_BANNER": app.config.get("FEATURE_PHASE_BANNER"),
             },
+            "show_christmas_2026_maintenance_banner": is_today_in_date_range(
+                datetime.datetime(2026, 12, 18), datetime.datetime(2026, 12, 28)
+            ),
         }
 
     from .healthcheck import bp as healthcheck_bp
